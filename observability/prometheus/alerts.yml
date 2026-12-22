@@ -1,0 +1,25 @@
+groups:
+  - name: rustmesh-alerts
+    rules:
+      - alert: CircuitBreakerOpen
+        expr: rustmesh_circuit_breaker_state == 1
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Circuit breaker open on {{ $labels.service }}"
+          description: "The circuit breaker for {{ $labels.service }} has been open for at least 15s. Requests are failing fast with 503 instead of reaching the upstream."
+
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum by (service) (rate(rustmesh_requests_total{status=~"5.."}[1m]))
+            /
+            sum by (service) (rate(rustmesh_requests_total[1m]))
+          ) > 0.2
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High 5xx error rate on {{ $labels.service }}"
+          description: "More than 20% of requests handled by {{ $labels.service }} have returned a 5xx status over the last minute."
