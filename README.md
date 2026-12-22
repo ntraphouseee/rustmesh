@@ -1,6 +1,6 @@
 # rustmesh
 
-![Rust](https://img.shields.io/badge/rust-1.82-black?logo=rust&logoColor=white)
+![Rust](https://img.shields.io/badge/rust-1.89%2B-black?logo=rust&logoColor=white)
 ![Node](https://img.shields.io/badge/node-20-black?logo=node.js&logoColor=white)
 ![Docker Compose](https://img.shields.io/badge/docker--compose-up--build-black?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-black)
@@ -162,6 +162,8 @@ Ports once it's up:
 | `3000` | Grafana (`admin` / `admin`)    |
 
 ## Poking at it
+
+> The `curl` loops below use Bash syntax. On Windows PowerShell, run them in Git Bash or swap them for `Invoke-RestMethod` (and escape inner JSON quotes inside `docker compose exec` as `{\"failRate\":1.0}`).
 
 ### 1. Normal request, and watching the canary split
 
